@@ -28,7 +28,7 @@ gsub_file "app/views/layouts/application.html.erb",
   'vite_javascript_tag "application", "data-turbo-track": "reload" %>'
 
 say_git "Replace vite-plugin-ruby with vite-plugin-rails"
-add_js_packages "rollup@^4.2.0", "vite-plugin-rails"
+add_js_package "vite-plugin-rails"
 remove_js_package "vite-plugin-ruby"
 gsub_file "vite.config.ts", "import RubyPlugin from 'vite-plugin-ruby'", 'import ViteRails from "vite-plugin-rails"'
 gsub_file "vite.config.ts", /^\s*?RubyPlugin\(\)/, <<~TYPESCRIPT.gsub(/^/, "    ").rstrip
